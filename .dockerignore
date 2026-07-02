@@ -1,0 +1,12 @@
+.agent
+.git
+.github
+.idea
+.next
+coverage
+node_modules
+npm-debug.log*
+.env
+.env*.local
+Dockerfile
+README.md

@@ -1,26 +1,33 @@
-# Use Node.js as the base image
-FROM node:25
+FROM node:20-bookworm-slim AS deps
 
-# Set the working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json files
 COPY package*.json ./
+RUN npm ci
 
-# Install dependencies
-RUN npm install
+FROM node:20-bookworm-slim AS builder
 
-# Copy the rest of the application code
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Generate Database
-RUN npx prisma migrate dev --name init
-
-# Build the Next.js application
+RUN npx prisma generate
 RUN npm run build
 
-# Expose the port the app runs on
+FROM node:20-bookworm-slim AS runner
+
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/package*.json ./
+COPY --from=deps /app/node_modules ./node_modules
+
 EXPOSE 3000
 
-# Start the Next.js application
 CMD ["npm", "start"]
