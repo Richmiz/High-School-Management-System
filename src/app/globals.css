@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1; 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8; 
+}
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* Calendar custom styles */
+.rbc-calendar {
+  min-height: 500px;
+}
+.rbc-event {
+  background-color: #ead9fd !important; /* lamaPurpleLight */
+  color: #7c3aed !important; /* purple-600 */
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 2px 5px !important;
+}
+
+.rbc-toolbar-label {
+  font-weight: bold;
+  font-size: 16px;
+  color: #374151; /* gray-700 */
+}
+
+.rbc-header {
+  padding: 10px !important;
+  font-weight: 600;
+  color: #4b5563; /* gray-600 */
+}
+
+.rbc-off-range-bg {
+  background-color: #f9fafb !important; /* gray-50 */
+}
+
+.react-calendar { 
+    width: 100% !important;
+    border: none !important;
+    font-family: "Inter", sans-serif !important;
+}
+
+.react-calendar__navigation button {
+    color: #4b5563 !important; /* gray-600 */
+    min-width: 44px;
+    background: none;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+.react-calendar__month-view__weekdays {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.75em;
+    color: #9ca3af; /* gray-400 */
+    margin-bottom: 10px;
+}
+
+.react-calendar__tile {
+    max-width: 100%;
+    padding: 10px 6.6667px;
+    background: none;
+    text-align: center;
+    line-height: 16px;
+    font-size: 14px;
+    color: #374151; /* gray-700 */
+}
+
+.react-calendar__tile--now {
+    background: #f3f4f6 !important; /* gray-100 */
+    border-radius: 6px;
+    font-weight: bold;
+    color: #2563eb !important; /* blue-600 */
+}
+
+.react-calendar__tile--active {
+    background: #c3ebfa !important; /* lamaSky */
+    border-radius: 6px;
+    font-weight: bold;
+    color: #000000 !important;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+    background-color: #e5e7eb; /* gray-200 */
+    border-radius: 6px;
+}
+
+/* Modal Scrollbar */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* slate-300 */
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Modal Animations ===== */
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modalPanelIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes modalPanelOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.95) translateY(10px); }
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropIn 0.2s ease-out forwards;
+}
+.modal-backdrop-exit {
+  animation: modalBackdropOut 0.2s ease-in forwards;
+}
+.modal-panel-enter {
+  animation: modalPanelIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.modal-panel-exit {
+  animation: modalPanelOut 0.2s ease-in forwards;
+}
