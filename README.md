@@ -318,6 +318,84 @@ npm run dev
 
 ---
 
+## Docker, Compose, and CI/CD Practical Commands
+
+This repository is prepared for the Cloud Computing practical assignment covering Docker, simple container orchestration with Docker Compose, automated testing, and GitHub Actions.
+
+### Verify Docker Installation
+
+```bash
+docker --version
+docker compose version
+docker run hello-world
+```
+
+### Run the Automated Test Locally
+
+```bash
+npm test
+```
+
+The test checks the shared health status used by the `/api/health` endpoint.
+
+### Build the Docker Image
+
+```bash
+docker build -t school-management-system:v1 .
+docker images
+```
+
+`docker build` reads the Dockerfile and creates a reusable application image.
+
+### Run the Application Container Manually
+
+```bash
+docker run -d --name school_app_manual -p 8080:3000 school-management-system:v1
+docker ps
+```
+
+After the container starts, verify the health endpoint:
+
+```bash
+curl http://localhost:8080/api/health
+```
+
+Stop and remove the manual container:
+
+```bash
+docker stop school_app_manual
+docker rm school_app_manual
+```
+
+### Run with Docker Compose
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+Compose starts the Next.js app and PostgreSQL database together. The app is available at:
+
+```text
+http://localhost:8080/api/health
+```
+
+Useful Compose commands:
+
+```bash
+docker compose logs app
+docker compose logs postgres
+docker compose down
+```
+
+### GitHub Actions
+
+The workflow in `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It installs dependencies, runs `npm test`, and builds the Docker image.
+
+For the required failed pipeline proof, intentionally change the expected health status in `tests/health.test.cjs`, commit and push it, then fix the test and push again.
+
+---
+
 ## Project Status
 
 This is a **functional school management system** with core features implemented. Areas that could be expanded include:
