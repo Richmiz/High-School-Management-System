@@ -1,27 +1,33 @@
-version: '2.0'
-
 services:
-  postgress:
+  postgres:
     image: postgres:15
-    container_name: postgres_db
+    container_name: school_postgres
     environment:
-      POSTGRES_USER: inchristislife
-      POSTGRES_PASSWORD: inchristislife123
+      POSTGRES_USER: school_user
+      POSTGRES_PASSWORD: school_password
       POSTGRES_DB: school
     ports:
-      - '5432:5432'
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U school_user -d school"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   app:
     build: .
-    container_name: nextjs_app
+    container_name: school_app
     ports:
-      - '3000:3000'
+      - "8080:3000"
     environment:
-      - DATABASE_URL: postgresql://inchristislife:inchristislife123@127.0.0.1:5432/school
+      DATABASE_URL: postgresql://school_user:school_password@postgres:5432/school?schema=public
+      NODE_ENV: production
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+    command: sh -c "npx prisma migrate deploy && npm start"
 
 volumes:
   postgres_data:
