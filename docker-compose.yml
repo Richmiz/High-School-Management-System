@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: school_password
       POSTGRES_DB: school
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -17,6 +17,7 @@ services:
       retries: 5
 
   app:
+    image: school-management-system:v1
     build: .
     container_name: school_app
     ports:
