@@ -123,3 +123,6 @@ tmpclaude-fb7e-cwd
 tmpclaude-feba-cwd
 nul
 tmpclaude-4edf-cwd
+
+# clerk configuration (can include secrets)
+/.clerk/
